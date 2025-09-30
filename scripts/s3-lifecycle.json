@@ -1,0 +1,27 @@
+{
+  "Rules": [
+    {
+      "Id": "DeleteOldEvaluationResults",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "results/"
+      },
+      "Expiration": {
+        "Days": 30
+      }
+    },
+    {
+      "Id": "TransitionOldDemoCacheToIA",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "demo/cache/"
+      },
+      "Transitions": [
+        {
+          "Days": 7,
+          "StorageClass": "STANDARD_IA"
+        }
+      ]
+    }
+  ]
+}
